@@ -1,0 +1,6 @@
+.link-mark {
+  display: block;
+  overflow: visible;
+}
+.link-mark .lm-a { animation: link-shake-a 4.5s cubic-bezier(.5, 0, .2, 1) infinite; }
+.link-mark .lm-b { animation: link-shake-b 4.5s cubic-bezier(.5, 0, .2, 1) infinite; }
