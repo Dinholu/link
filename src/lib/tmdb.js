@@ -47,6 +47,11 @@ export function searchPeople(query) {
     .then((d) => d.results ?? [])
 }
 
+/** Détails d'un film (titre, affiche, année…). */
+export function movie(id) {
+  return get(`/movie/${id}`)
+}
+
 /** Casting + équipe d'un film. */
 export function movieCredits(id) {
   return get(`/movie/${id}/credits`)

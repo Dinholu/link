@@ -1,0 +1,162 @@
+.chaine {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chaine__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.chaine__title { font-size: 40px; }
+.chaine__count { font-size: 18px; font-weight: 600; white-space: nowrap; }
+.chaine__num { font-size: 40px; }
+.chaine__obj { opacity: .75; }
+
+/* ---- La chaîne de maillons ---- */
+.chaine__links {
+  display: flex;
+  flex-direction: column;
+}
+.chaine__node { display: flex; flex-direction: column; }
+
+.chaine__bar {
+  width: 8px;
+  height: 16px;
+  margin-left: 24px;
+  background: var(--encre);
+}
+.chaine__bar--dotted {
+  width: 0;
+  height: 16px;
+  background: none;
+  border-left: 8px dotted var(--encre);
+}
+
+/* Films */
+.chaine__film { display: flex; align-items: center; gap: 14px; }
+.chaine__film--dim { opacity: .5; }
+.chaine__pw { width: 60px; flex: 0 0 auto; position: relative; }
+.chaine__tag {
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.chaine__ftitle { display: block; font-size: 19px; font-weight: 800; line-height: 1.2; }
+.chaine__fyear { font-size: 16px; }
+
+/* Personnes */
+.chaine__who {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 6px 20px;
+  border: 5px solid var(--encre);
+  border-radius: 40px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.chaine__whorole { font-size: 13px; font-weight: 500; }
+
+/* ---- Recherche ---- */
+.chaine__search {
+  align-self: flex-start;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 5px solid var(--encre);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.chaine__input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  font-size: 18px;
+  font-weight: 700;
+}
+.chaine__input::placeholder { color: #6b8b80; font-weight: 600; }
+
+.chaine__sugs { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.chaine__sug {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 18px;
+  border: 0;
+  border-top: 2px solid #eef3f1;
+  background: transparent;
+  color: var(--encre);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background .15s, transform .2s;
+}
+.chaine__sug:hover { background: var(--jaune); }
+.chaine__sug--goal { background: var(--jaune); font-weight: 800; }
+.chaine__role { font-size: 14px; font-weight: 500; opacity: .8; }
+.chaine__empty { padding: 14px 18px; font-size: 16px; font-weight: 600; opacity: .7; }
+
+/* ---- Pied ---- */
+.chaine__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.chaine__hint { margin: 0; font-size: 17px; font-weight: 600; }
+.chaine__foot .quiet:disabled { opacity: .4; cursor: default; }
+
+/* ---- Victoire ---- */
+.chaine__win {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--jaune);
+}
+.chaine__winmark { width: 72px; flex: 0 0 auto; }
+.chaine__wintitle { font-size: 34px; margin: 0; }
+.chaine__winsub { margin: 2px 0 0; font-size: 17px; font-weight: 600; }
+.chaine__winbtns { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.chaine__winbtns .btn { width: auto; padding: 0 28px; }
+
+/* ---- Desktop : la chaîne s'étire à l'horizontale ---- */
+@container (min-width: 900px) {
+  .chaine__title, .chaine__num { font-size: 60px; }
+  .chaine__links { flex-direction: row; align-items: flex-start; flex-wrap: wrap; gap: 4px; }
+  .chaine__node { flex-direction: row; align-items: flex-start; }
+  .chaine__bar {
+    width: auto; flex: 1 1 14px; min-width: 16px; height: 8px;
+    margin: 116px 0 0; align-self: flex-start;
+  }
+  .chaine__bar--dotted { height: 0; border-left: 0; border-top: 8px dotted var(--encre); }
+  .chaine__film { flex-direction: column; align-items: flex-start; width: 150px; }
+  .chaine__pw { width: 100%; }
+  .chaine__who { margin-top: 96px; }
+  .chaine__search { margin-top: 90px; width: 300px; }
+}
